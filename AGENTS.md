@@ -52,4 +52,4 @@ python3 docs/check_examples.py
 - `repo-health.yml` and `release_workflow.yml` read `ovos_voice_embeddings/version.py`.
   Keep its `START_VERSION_BLOCK` and `END_VERSION_BLOCK` markers, and do not edit the numbers.
 - `license_check.yml` checks the licences of the dependencies.
-- Pull requests go to `dev`. A merge to `dev` publishes an alpha release.
+- Pull requests go to `dev`. A merge to `dev` publishes an alpha release, except when the pull request changes only documentation pages.

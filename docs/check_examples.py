@@ -59,6 +59,9 @@ for page in ("docs/index.md", "docs/models.md"):
 # the printed comparison of the example is a test assertion
 margin = re.search(r"assert same > cross_1 \+ ([\d.]+)", TESTS).group(1)
 check("example margin", re.findall(r"np\.dot\(a1, b1\) \+ ([\d.]+)", README), [margin])
+output = re.search(r"^Output:\n\n```text\n(.*?)\n```", README, re.M | re.S).group(1).splitlines()
+check("example output", output, [f"({shape},)", "True"])
+check("class in the example", re.findall(r"^embedder = (\w+)\(\)", README, re.M), [cls])
 for clip in re.findall(r"tests/fixtures/\w+\.wav", README):
     check(f"fixture {clip}", (ROOT / clip).is_file(), True)
 
